@@ -1,0 +1,18 @@
+{
+  "session_state": "COMPLETE",
+  "runtime_mode": "LOCAL_LAPTOP",
+  "active_ventures": ["content-ai-lead-machine (live on GitHub Pages)"],
+  "containment_rings_verified": true,
+  "dlp_redactions_count": 0,
+  "pending_owner_approvals": [
+    "Stripe Payment Link + pilot price (owner sets in Stripe dashboard, paste into pilot.html)",
+    "Formspree endpoint for lead capture (mailto fallback to hunter82kh@gmail.com already live)",
+    "Post live link + promo video (copy ready in ready-for-ken)",
+    "Which of 19 Pages-disabled repos to enable (per-repo publish decision)",
+    "Review lead-machine rewrite before it replaces live Lead Leak Calculator",
+    "Adopt Gemini Super-Agent prompt globally? (evaluation ready; recommendation: cherry-pick, do not replace Team-of-Five)"
+  ],
+  "retry_count": 0,
+  "max_retries": 2,
+  "last_updated_iso": "2026-12-25T20:55:00Z"
+}
