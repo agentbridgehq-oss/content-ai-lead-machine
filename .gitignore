@@ -1,5 +1,6 @@
 # Content AI Lead Machine
 # Nothing sensitive is stored here — Stripe keys live only in your environment.
+promo-preview.mp4
 .DS_Thumbs
 Thumbs.db
 *.log
