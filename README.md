@@ -6,9 +6,10 @@ A free, self-serve lead-generation machine for a content-AI offer aimed at home-
 
 **Funnel:** Free grader → opt-in report request → 15-minute walkthrough → Answer-Ready Local Pages pilot (done-for-you local proof pages).
 
-## Status
+## Status — LIVE
+- **Live:** https://agentbridgehq-oss.github.io/content-ai-lead-machine/ (GitHub Pages, repo `agentbridgehq-oss/content-ai-lead-machine`)
 - Market-gap brief complete: `research/market-gap-brief.md` (niche confirmed: HVAC/plumbing/roofing owner-operators).
-- Machine shell, design system, and grader page built below, ready for Ken's niche/offer approval.
+- Grader is a client-side self-assessment (8-question self-check → 0–100 score + fix list → lead capture). Payments via Stripe Payment Link on `pilot.html` — add your link to `data-stripe-payment-link=""` to activate; lead capture via Formspree endpoint in `data-form-endpoint=""` on `index.html` (mailto fallback until set). See `GITHUB-PAGES.md`.
 
 ## Files
 ```
