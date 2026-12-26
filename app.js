@@ -142,7 +142,7 @@
     document.getElementById('grade-text').textContent = r.grade.label;
     document.getElementById('grade-headline').textContent = {
       ready: 'Your site gives AI answer engines what they need to recommend you.',
-      almost: 'You're close — a few high-impact gaps are holding your score down.',
+      almost: 'Close — a few high-impact gaps are holding your score down.',
       leaky: 'AI tools can read your site, but several basics are missing.',
       risk: 'Most of the basics AI looks for are missing right now.',
     }[r.grade.key] || r.summary;
