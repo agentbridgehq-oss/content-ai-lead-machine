@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Review Leak Grader — Free Google Review Checker for Contractors</title>
+  <meta name="description" content="Free Review Leak Grader for HVAC, plumbing, and roofing contractors: score your Google reviews, response rate, and ask rate in 2 minutes and see what extra reviews are worth.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agentbridgehq-oss.github.io/content-ai-lead-machine/review.html">
+  <meta property="og:title" content="Review Leak Grader — Are Your Google Reviews Leaking Jobs?">
+  <meta property="og:description" content="Free 2-minute grader for contractors: review volume, response rate, ask rate, and velocity — scored, with a prioritized fix list.">
+  <meta property="og:site_name" content="Content AI Lead Machine">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Content AI Lead Machine home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Content AI Lead Machine</span>
+      </a>
+      <p class="eyebrow">Free review leak grader for contractors</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Are your Google reviews leaking jobs?</h1>
+      <p class="lede">Most trades businesses have fewer than 20 Google reviews — and about half never reply to the ones they get. Enter your numbers (check your Google Business Profile) and get a free 0&ndash;100 Review Leak Score, a prioritized fix list, and what fixing your ask rate is worth in extra reviews every month.</p>
+      <p class="hero-stat">
+        <strong>54%</strong> of small &amp; home-service businesses have fewer than 20 Google reviews, and only about 56% respond to reviews.
+        <span class="source">Source: <a href="https://www.brightlocal.com/research/smb-report-enough-reviews/" target="_blank" rel="noopener noreferrer">BrightLocal Small Business Report</a> (2026, vendor study).</span>
+      </p>
+
+      <div class="card">
+        <div class="field">
+          <label for="biz">Business name</label>
+          <input id="biz" type="text" autocomplete="organization" placeholder="e.g. Smith Heating &amp; Air" maxlength="120">
+        </div>
+        <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;min-width:0;">
+          <div class="field">
+            <label for="rating">Google rating (1&ndash;5)</label>
+            <input id="rating" type="number" min="1" max="5" step="0.1" placeholder="4.7" maxlength="4">
+          </div>
+          <div class="field">
+            <label for="reviewCount">Total Google reviews</label>
+            <input id="reviewCount" type="number" min="0" max="100000" step="1" placeholder="e.g. 34" maxlength="7">
+          </div>
+          <div class="field">
+            <label for="recentReviews">Reviews in last 30 days</label>
+            <input id="recentReviews" type="number" min="0" max="10000" step="1" placeholder="e.g. 2" maxlength="6">
+          </div>
+          <div class="field">
+            <label for="responseRate">% of reviews you reply to</label>
+            <input id="responseRate" type="number" min="0" max="100" step="5" placeholder="e.g. 40" maxlength="3">
+          </div>
+          <div class="field">
+            <label for="jobsPerMonth">Jobs completed / month</label>
+            <input id="jobsPerMonth" type="number" min="0" max="10000" step="1" placeholder="e.g. 60" maxlength="6">
+          </div>
+          <div class="field">
+            <label for="jobValue">Avg value of one job ($)</label>
+            <input id="jobValue" type="number" min="0" max="10000000" step="1" placeholder="e.g. 4500" maxlength="10">
+          </div>
+        </div>
+
+        <fieldset style="border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:4px 0 16px;">
+          <legend style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);padding:0 6px;">Your review ask rate — estimate it honestly</legend>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="askRate">Of your last 10 jobs, how many customers did you ask for a review?</label>
+            <input id="askRate" type="range" min="0" max="10" step="1" value="2" style="width:100%;">
+            <span id="askRateVal" style="font-weight:700;color:var(--accent-dark);">2 of 10 (20%)</span>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="leaveRate">Of customers asked, how many actually leave a review? <span class="opt">your estimate — adjust to your experience</span></label>
+            <input id="leaveRate" type="range" min="5" max="80" step="5" value="30" style="width:100%;">
+            <span id="leaveRateVal" style="font-weight:700;color:var(--accent-dark);">30%</span>
+          </div>
+          <p class="hint" style="margin-top:10px;">These two sliders are estimates — the math below uses only your numbers plus these settings, and labels them as estimates. No industry average is baked in.</p>
+        </fieldset>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button id="grade-btn" class="btn" type="button">Grade my reviews <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="results" class="card results" aria-labelledby="grade-label" tabindex="-1" hidden>
+      <h2 id="grade-label" class="sr-only">Your review score</h2>
+      <div class="result-head">
+        <div class="score-badge">
+          <span id="score-number" class="score-number">0</span><span class="score-of">/100</span>
+        </div>
+        <div class="score-copy">
+          <h2 class="grade-label" id="grade-text">Result</h2>
+          <p class="grade-headline" id="grade-headline"></p>
+          <p class="summary" id="summary"></p>
+          <span class="verdict" id="verdict"></span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Score band</span>
+        <span class="stat-value" id="score-band"></span>
+      </div>
+      <div class="stat-box" id="velocity-box" hidden>
+        <span class="stat-label">Extra reviews / month if you ask more customers</span>
+        <span class="stat-value" id="velocity-value">&mdash;</span>
+      </div>
+      <div class="stat-box" id="revenue-box" hidden>
+        <span class="stat-label">What one extra booked job from better reviews is worth</span>
+        <span class="stat-value" id="revenue-value">&mdash;</span>
+      </div>
+
+      <div id="topfix-card" class="topfix-card" hidden>
+        <h3>Fix these first</h3>
+        <ol id="topfix-list"></ol>
+      </div>
+
+      <div class="checks-grid" id="checks-grid"></div>
+
+      <div class="card lead-card" id="leadSection" style="display:none;">
+        <div class="lead-copy">
+          <h3>Want your full review fix plan?</h3>
+          <p>Leave your email and we&rsquo;ll send your personalized report: your score, the gaps, and the exact ask-and-respond routine to close them. No spam, unsubscribe any time.</p>
+        </div>
+        <form id="leadForm" data-form-endpoint="" novalidate>
+          <input type="text" name="bot-field" style="display:none; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
+          <input type="hidden" id="lead-score" name="score" value="">
+          <input type="hidden" id="lead-band" name="band" value="">
+          <div class="field">
+            <label for="lead-email">Email</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourbusiness.com" required>
+          </div>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;">
+            <input id="lead-consent" name="consent" type="checkbox" required style="margin-top:2px;">
+            <span>It&rsquo;s OK to email me about this report. I can unsubscribe at any time.</span>
+          </label>
+          <p id="lead-error" class="form-error" role="alert" hidden></p>
+          <p id="lead-success" class="form-success" style="color:var(--success);font-weight:700;margin-top:10px;min-height:18px;" hidden></p>
+          <button id="lead-btn" class="btn" type="button">Send my review plan</button>
+          <p id="leadStatus" class="cta-note"></p>
+        </form>
+      </div>
+
+      <div class="alert alert-success">
+        <strong>Done-for-you review engine.</strong> We set up the ask-on-every-job routine (text/email prompts at job completion), reply to every review for you, and track velocity monthly — built from your real jobs, no fake reviews, ever. <a href="pilot.html">See how it fits the pilot &rarr;</a>
+      </div>
+    </section>
+
+    <p style="text-align:center;margin-top:8px;">
+      <a href="index.html" class="btn ghost">&larr; Also try the AI Answer Grader</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Review Leak Grader is a self-assessment from your own numbers. Bands are this tool&rsquo;s scoring rules (shown on each check), not industry benchmarks, and the velocity math uses your adjustable slider estimates.</p>
+      <p class="footer-meta">Review-volume/response context: <a href="https://www.brightlocal.com/research/smb-report-enough-reviews/" target="_blank" rel="noopener noreferrer">BrightLocal Small Business Report</a> (2026). <a href="privacy.html">Privacy</a> &bull; <a href="index.html">AI Answer Grader</a></p>
+    </div>
+  </footer>
+
+  <script src="review.js"></script>
+  <noscript>
+    <div class="card" style="margin-top:24px;">
+      <h3>JavaScript required</h3>
+      <p>Please enable JavaScript to use the grader, or email <strong>hunter82kh@gmail.com</strong> with your rating/review count and we&rsquo;ll score it manually.</p>
+    </div>
+  </noscript>
+</body>
+</html>
