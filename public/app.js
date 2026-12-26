@@ -40,7 +40,7 @@
   const dfyAlert = document.getElementById('doneForYouAlert');
   const dfyLink = document.getElementById('dfyLink');
 
-  gradeBtn.addEventListener('click', () => {
+  if (gradeBtn) gradeBtn.addEventListener('click', () => {
     showError(document.getElementById('form-error'), '');
     results.hidden = true;
     leadSection.style.display = 'none';

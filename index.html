@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Content AI Lead Machine — Is Your Business Invisible to AI Answers?</title>
   <meta name="description" content="Free Answer-to-Call Grader: see whether AI answer engines (ChatGPT, Google AI) recommend your home-services business for your top services, whether they quote your price correctly, and what one extra booked job a month is worth.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://your-username.github.io/content-ai-lead-machine/">
+  <meta property="og:url" content="https://agentbridgehq-oss.github.io/content-ai-lead-machine/">
   <meta property="og:title" content="Is Your Contractor Business Invisible to AI Answers? — Free Grader">
   <meta property="og:description" content="Free Answer-to-Call Grader for HVAC, plumbing, and roofing contractors. See whether AI answers recommend you, whether they quote your price right, and what one extra job a month is worth.">
-  <meta property="og:image" content="https://your-username.github.io/content-ai-lead-machine/public/og-image.png">
   <meta property="og:site_name" content="Content AI Lead Machine">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
@@ -57,6 +56,42 @@
             <input id="service" name="service" type="text" placeholder="e.g. emergency plumber" maxlength="120">
           </div>
         </div>
+        <fieldset style="border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:4px 0 16px;">
+          <legend style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);padding:0 6px;">Quick self-check — tick everything true today</legend>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_crawler" type="checkbox" style="margin-top:2px;">
+            <span>AI search crawlers can access your site (robots.txt doesn&rsquo;t block ChatGPT/Google AI)</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_schema" type="checkbox" style="margin-top:2px;">
+            <span>Your site lists your name, address, phone, hours, and service area in structured data</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_content" type="checkbox" style="margin-top:2px;">
+            <span>Your homepage has clear written content (150+ words a visitor can read without clicking)</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_clarity" type="checkbox" style="margin-top:2px;">
+            <span>Your main service and city are obvious in your page title and main heading</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_faq" type="checkbox" style="margin-top:2px;">
+            <span>You have an FAQ section with question-style headings (e.g. &ldquo;How much does&hellip;?&rdquo;)</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_trust" type="checkbox" style="margin-top:2px;">
+            <span>Phone (click-to-call), address, and profile links (Google/Facebook/Yelp) are easy to find</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <input id="q_index" type="checkbox" style="margin-top:2px;">
+            <span>No &ldquo;noindex&rdquo; hiding, a canonical URL, and a sitemap are in place</span>
+          </label>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;">
+            <input id="q_reviews" type="checkbox" style="margin-top:2px;">
+            <span>Visible reviews and proof — star ratings and testimonials on the page</span>
+          </label>
+          <p class="hint" style="margin-top:10px;">Don&rsquo;t know? Leave it unticked — &ldquo;not sure&rdquo; counts as a gap, and your report will tell you how to check.</p>
+        </fieldset>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <button id="grade-btn" class="btn" type="button">Grade my site <span aria-hidden="true">&rarr;</span></button>
         <div class="loading" id="loading">Reading your site &hellip;</div>
