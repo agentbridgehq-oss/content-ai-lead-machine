@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+  command = "echo 'static site, no build step'"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  # /api/grade and /api/lead are served by server.mjs when self-hosted.
+  # On Netlify, use Netlify Forms for the lead capture instead.

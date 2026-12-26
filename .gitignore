@@ -1,0 +1,9 @@
+# Content AI Lead Machine
+# Nothing sensitive is stored here — Stripe keys live only in your environment.
+.DS_Thumbs
+Thumbs.db
+*.log
+data/
+node_modules/
+.env
+.env.local

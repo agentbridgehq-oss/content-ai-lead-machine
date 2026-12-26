@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Content AI Lead Machine — Is Your Business Invisible to AI Answers?</title>
+  <meta name="description" content="Free Answer-to-Call Grader: see whether AI answer engines (ChatGPT, Google AI) recommend your home-services business for your top services, whether they quote your price correctly, and what one extra booked job a month is worth.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://your-username.github.io/content-ai-lead-machine/">
+  <meta property="og:title" content="Is Your Contractor Business Invisible to AI Answers? — Free Grader">
+  <meta property="og:description" content="Free Answer-to-Call Grader for HVAC, plumbing, and roofing contractors. See whether AI answers recommend you, whether they quote your price right, and what one extra job a month is worth.">
+  <meta property="og:image" content="https://your-username.github.io/content-ai-lead-machine/public/og-image.png">
+  <meta property="og:site_name" content="Content AI Lead Machine">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="Content AI Lead Machine home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Content AI Lead Machine</span>
+      </a>
+      <p class="eyebrow">Free AI-readiness grader for local businesses</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Is your business invisible to AI answers?</h1>
+      <p class="lede">Customers now ask ChatGPT, Google AI, and Perplexity who to hire. Paste your website and get a free 0&ndash;100 score showing whether AI answer engines can find, trust, and recommend you &mdash; plus a prioritized fix list. No signup.</p>
+      <p class="hero-stat">
+        <strong>45%</strong> of consumers now use generative AI for local business recommendations &mdash; up from 6% a year earlier.
+        <span class="source">Source: <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener noreferrer">BrightLocal Local Consumer Review Survey 2026</a> (Oct 21, 2026).</span>
+      </p>
+      <div class="card">
+        <div class="field">
+          <label for="url">Your business website</label>
+          <input id="url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" maxlength="2048" required aria-describedby="url-hint">
+          <p id="url-hint" class="hint">Use your public homepage, like <strong>yourbusiness.com</strong>. Nothing is stored unless you submit your email.</p>
+        </div>
+        <div class="field-row" style="display:grid;gap:12px;grid-template-columns:1fr;min-width:0;">
+          <div class="field">
+            <label for="city">City or service area <span class="opt">optional</span></label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Toronto" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="service">Main service <span class="opt">optional</span></label>
+            <input id="service" name="service" type="text" placeholder="e.g. emergency plumber" maxlength="120">
+          </div>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button id="grade-btn" class="btn" type="button">Grade my site <span aria-hidden="true">&rarr;</span></button>
+        <div class="loading" id="loading">Reading your site &hellip;</div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="results" class="card results" aria-labelledby="grade-label" tabindex="-1" hidden>
+      <h2 id="grade-label" class="sr-only">Your score</h2>
+
+      <div class="result-head">
+        <div class="score-badge">
+          <span id="score-number" class="score-number">0</span><span class="score-of">/100</span>
+        </div>
+        <div class="score-copy">
+          <h2 class="grade-label" id="grade-text">Result</h2>
+          <p class="grade-headline" id="grade-headline"></p>
+          <p class="summary" id="summary"></p>
+          <span class="verdict" id="verdict"></span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Score band</span>
+        <span class="stat-value" id="score-band"></span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Checks passing</span>
+        <span class="stat-value" id="checks-passing">0 / 8</span>
+      </div>
+
+      <div id="topfix-card" class="topfix-card" hidden>
+        <h3>Fix these first</h3>
+        <ol id="topfix-list"></ol>
+      </div>
+
+      <div class="checks-grid" id="checks-grid"></div>
+
+      <!-- Lead capture -->
+      <div class="card lead-card" id="leadSection" style="display:none;">
+        <div class="lead-copy">
+          <h3>Want your full fix list?</h3>
+          <p>Leave your email and we&rsquo;ll send your personalized report and the fixes that matter most. No spam, unsubscribe any time.</p>
+          <p class="lead-alt">Prefer more customers instead of voicemail? <a href="https://meridian-open.netlify.app/" target="_blank" rel="noopener noreferrer">See Meridian&rsquo;s AI receptionist</a>.</p>
+        </div>
+        <form id="leadForm" name="content-ai-lead" data-form-endpoint="" action="/" method="POST" novalidate>
+          <input type="text" name="bot-field" style="display:none; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
+          <input type="hidden" id="lead-score" name="score" value="">
+          <input type="hidden" id="lead-band" name="band" value="">
+          <input type="hidden" id="lead-url" name="website" value="">
+          <div class="field">
+            <label for="lead-email">Email</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourbusiness.com" required>
+          </div>
+          <div class="field">
+            <label for="lead-note">What do you want fixed first? <span class="opt">optional</span></label>
+            <input id="lead-note" name="note" type="text" maxlength="500" placeholder="e.g. Add FAQs and local business schema">
+          </div>
+          <label class="checkbox" style="display:flex;align-items:flex-start;gap:10px;">
+            <input id="lead-consent" name="consent" type="checkbox" required style="margin-top:2px;">
+            <span>It&rsquo;s OK to email me about this report. I can unsubscribe at any time.</span>
+          </label>
+          <p id="lead-error" class="form-error" role="alert" hidden></p>
+          <p id="lead-success" class="form-success" style="color:var(--success);font-weight:700;margin-top:10px;min-height:18px;" hidden></p>
+          <button id="lead-btn" class="btn" type="button">Send my report</button>
+          <p id="leadStatus" class="cta-note"></p>
+        </form>
+      </div>
+
+      <!-- Next steps / branch CTAs -->
+      <div class="next-steps" id="nextSteps" style="display:none;">
+        <h3>What to do next</h3>
+        <div class="branch-grid" id="branchGrid"></div>
+      </div>
+
+      <div class="alert alert-success" id="doneForYouAlert" style="display:none;">
+        <strong>Done-for-you option.</strong> If you&rsquo;d rather not fix it yourself, we can build your first answer-ready town page from your last three jobs and reviews, plus schema, Profile cleanup, and call tracking. <a href="pilot.html" id="dfyLink">Start the pilot &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Content AI Lead Machine is a free AI-readiness check for local business websites. It grades what you control &mdash; whether AI systems can read, understand, and verify your business &mdash; and is not a guarantee of AI citations, rankings, or customers.</p>
+      <p class="footer-meta">Scoring reflects publicly documented crawler and structured-data rules. <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener noreferrer">BrightLocal survey stat</a> via BrightLocal (Oct 21, 2026). <a href="privacy.html">Privacy</a> &bull; <a href="https://meridian-open.netlify.app/" target="_blank" rel="noopener noreferrer">Meridian</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <noscript>
+    <div class="card" style="margin-top:24px;">
+      <h3>JavaScript required</h3>
+      <p>Please enable JavaScript to use the grader.</p>
+      <p>If you can't enable JavaScript, email us directly at <strong>you@yourbusiness.com</strong> with your website address and we'll send your report manually.</p>
+    </div>
+  </noscript>
+</body>
+</html>
