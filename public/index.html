@@ -15,7 +15,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,6 +91,11 @@
           </label>
           <p class="hint" style="margin-top:10px;">Don&rsquo;t know? Leave it unticked — &ldquo;not sure&rdquo; counts as a gap, and your report will tell you how to check.</p>
         </fieldset>
+        <div class="field">
+          <label for="jobValue">Average value of one booked job ($) <span class="opt">optional</span></label>
+          <input id="jobValue" name="jobValue" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="e.g. 4500" maxlength="10">
+          <p class="hint">Your number only — used to show what one extra booked job a month is worth to you. Nothing is stored unless you submit your email.</p>
+        </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <button id="grade-btn" class="btn" type="button">Grade my site <span aria-hidden="true">&rarr;</span></button>
         <div class="loading" id="loading">Reading your site &hellip;</div>
@@ -121,6 +125,10 @@
       <div class="stat-box">
         <span class="stat-label">Checks passing</span>
         <span class="stat-value" id="checks-passing">0 / 8</span>
+      </div>
+      <div class="stat-box" id="revenue-box" hidden>
+        <span class="stat-label">One extra booked job / month is worth</span>
+        <span class="stat-value" id="revenue-value">&mdash;</span>
       </div>
 
       <div id="topfix-card" class="topfix-card" hidden>
@@ -187,7 +195,7 @@
     <div class="card" style="margin-top:24px;">
       <h3>JavaScript required</h3>
       <p>Please enable JavaScript to use the grader.</p>
-      <p>If you can't enable JavaScript, email us directly at <strong>you@yourbusiness.com</strong> with your website address and we'll send your report manually.</p>
+      <p>If you can't enable JavaScript, email us directly at <strong>hunter82kh@gmail.com</strong> with your website address and we'll send your report manually.</p>
     </div>
   </noscript>
 </body>

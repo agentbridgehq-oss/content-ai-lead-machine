@@ -131,7 +131,7 @@
         why: answers[q.id] ? 'You answered yes.' : 'Not detected — ' + q.fix.toLowerCase(),
       })),
       topFixes,
-      input: { url, city, service },
+      input: { url, city, service, jobValue: (() => { const v = Number((document.getElementById('jobValue') || {}).value); return Number.isFinite(v) && v > 0 ? Math.round(v) : null; })() },
       limits: ['Client-side self-assessment — you answer about your own site.', 'Not a live site scan; results depend on your answers.', 'A score is not a guarantee of AI citations, rankings, or customers.'],
     };
   }
@@ -149,6 +149,19 @@
 
     document.getElementById('score-band').textContent = r.grade.label;
     document.getElementById('checks-passing').textContent = `${r.passing} / ${r.total}`;
+
+    // Revenue line uses ONLY the visitor's own input — no invented rates or averages.
+    const revBox = document.getElementById('revenue-box');
+    const revVal = document.getElementById('revenue-value');
+    const jv = r.input && r.input.jobValue;
+    if (revBox && revVal) {
+      if (jv) {
+        revVal.textContent = '$' + jv.toLocaleString('en-US') + ' / month at your input';
+        revBox.hidden = false;
+      } else {
+        revBox.hidden = true;
+      }
+    }
 
     const topCard = document.getElementById('topfix-card');
     const topList = document.getElementById('topfix-list');
@@ -277,7 +290,7 @@
           'Band: ' + payload.band + '\n' +
           'Note: ' + note + '\n'
         );
-        location.href = 'mailto:' + encodeURIComponent('you@yourbusiness.com') + '?subject=' + subject + '&body=' + body;
+        location.href = 'mailto:' + encodeURIComponent('hunter82kh@gmail.com') + '?subject=' + subject + '&body=' + body;
         setLoading(leadBtn, false);
         leadDone(true);
       }
